@@ -166,8 +166,9 @@
     <section class="sys-panel p-5 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-xl accent-soft-bg flex items-center justify-center shrink-0">
-            <svg class="w-7 h-7 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="relative w-16 h-16 rounded-xl accent-soft-bg flex items-center justify-center shrink-0 overflow-hidden">
+            <img id="profile-avatar" alt="AISSAOUI MOHAMMED ABDULLAH OWAIS" class="w-full h-full object-cover hidden" />
+            <svg id="profile-avatar-fallback" class="w-7 h-7 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="4 17 10 11 4 5"></polyline>
               <line x1="12" y1="19" x2="20" y2="19"></line>
             </svg>
@@ -386,6 +387,20 @@
 
   <script>
     (function () {
+      const avatarImg = document.getElementById('profile-avatar');
+      const avatarFallback = document.getElementById('profile-avatar-fallback');
+      if (avatarImg && avatarFallback) {
+        avatarImg.addEventListener('load', () => {
+          avatarImg.classList.remove('hidden');
+          avatarFallback.classList.add('hidden');
+        });
+        avatarImg.addEventListener('error', () => {
+          avatarImg.classList.add('hidden');
+          avatarFallback.classList.remove('hidden');
+        });
+        avatarImg.src = '18.jpg';
+      }
+
       const clockEl = document.getElementById('sys-clock');
       const copyBtn = document.getElementById('copy-handle-btn');
       const toastEl = document.getElementById('toast');
